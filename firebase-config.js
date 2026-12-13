@@ -1,0 +1,1 @@
+export const firebaseConfig = {apiKey:'AIzaSyDWHMv38eHvP0R7i8xDjSoDPFPhjPMZNYA',authDomain:'doomsday-deathpool.firebaseapp.com',projectId:'doomsday-deathpool',storageBucket:'doomsday-deathpool.firebasestorage.app',messagingSenderId:'480316707489',appId:'1:480316707489:web:cdd30ccec989923a4816e0'};
