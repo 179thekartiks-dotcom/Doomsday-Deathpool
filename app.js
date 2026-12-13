@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig),auth=
 let user,admin=false,cfg,profile,commit,raw,picks=new Set(),fates=Array(38).fill(''),scores=[];
 const ref=(...p)=>doc(db,...p), round=(...p)=>ref('rounds',cfg.mode,...p), group=p=>collection(db,'rounds',cfg.mode,p), key=()=>`ddp4:${cfg.mode}:${user.uid}`;
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
-const msg=s=>$('notice').textContent=s, wrap=fn=>async()=>{try{await fn()}catch(e){msg(e.message)}};
+const msg=s=>$('notice').textContent=s, wrap=fn=>async(...args)=>{try{await fn(...args)}catch(e){console.error(e);msg(e.message||String(e))}};
 const before=()=>cfg.mode==='beta'||Date.now()<cutoff, revealing=()=>cfg.mode==='official'?Date.now()>=cutoff:cfg.revealOpen&&!cfg.predictionsOpen;
 function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function valid(x,uid){return x.version===4&&x.uid===uid&&x.round===cfg.mode&&Array.isArray(x.picks)&&x.picks.length===15&&new Set(x.picks).size===15&&x.picks.every(i=>Number.isInteger(i)&&i>=0&&i<38)&&Number.isInteger(x.tie)&&x.tie>=0&&x.tie<=38&&/^[a-f0-9]{64}$/.test(x.nonce)}
